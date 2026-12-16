@@ -1,24 +1,33 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Image, ScrollView, Text, TouchableOpacity, View} from 'react-native';
+import {Image, ScrollView, Text, TouchableOpacity, useWindowDimensions, View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Ionicons} from '@expo/vector-icons';
+import {Ionicons, MaterialCommunityIcons} from '@expo/vector-icons';
+import {LinearGradient} from 'expo-linear-gradient';
+import Svg, {LinearGradient as SvgLinearGradient, Path} from 'react-native-svg';
 
 import ScreenHeader from '../../components/ScreenHeader';
-import PrimaryButton from '../../components/PrimaryButton';
 import {colors} from '../../components/theme/colors';
 import styles from './AgeScreen.styles';
 
-const AGES = Array.from({length: 50}, (_, index) => index + 16);
+const AGES = Array.from({length: 70}, (_, index) => index + 1);
 const ITEM_HEIGHT = 48;
 const PICKER_HEIGHT = 270;
-const INITIAL_AGE = 28;
+const INITIAL_AGE = 23;
+
+const FEATURES = [
+  {icon: 'flask-outline', label: 'Personalized Ingredient Insights'},
+  {icon: 'memory', label: 'Age-Smart Recommendations'},
+  {icon: 'shield-check-outline', label: 'Safer Product Choices'},
+];
 
 export default function AgeScreen({onNext, onBack}) {
+  const {width} = useWindowDimensions();
   const [selectedAge, setSelectedAge] = useState(INITIAL_AGE);
   const [pickerHeight, setPickerHeight] = useState(PICKER_HEIGHT);
   const scrollRef = useRef(null);
   const scrollEndTimer = useRef(null);
   const verticalPadding = Math.max(0, (pickerHeight - ITEM_HEIGHT) / 2);
+  const bodyHeight = Math.min(340, Math.max(285, width * 0.8));
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -77,95 +86,133 @@ export default function AgeScreen({onNext, onBack}) {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScreenHeader
-        step={2}
-        totalSteps={2}
-        brand="SkinAI"
-        showSkip={false}
-        onBack={onBack}
-      />
+    <LinearGradient colors={['#FCF8FF', '#F6EDFC', '#EAD6FA']} style={styles.screen}>
+      <Svg style={styles.backgroundDecor} viewBox="0 0 100 100" preserveAspectRatio="none" pointerEvents="none">
+        <SvgLinearGradient id="ageBackgroundGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FCF8FF" />
+          <stop offset="0.55" stopColor="#EAD6FA" />
+          <stop offset="1" stopColor="#D8B6F5" />
+        </SvgLinearGradient>
+        <Path d="M100 0V24C91 34 82 39 71 48 57 59 48 74 38 100h62Z" fill="url(#ageBackgroundGradient)" />
+        <Path d="M0 88c18 7 35 14 53 12 20-2 31-11 47-13v13H0Z" fill="#D8B6F5" opacity={0.72} />
+        <Path d="M0 93c19 6 37 11 55 9 18-2 29-8 45-11v9H0Z" fill="#EAD6FA" />
+      </Svg>
 
-      <ScrollView
-        style={styles.flex}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}>
-        <Text style={styles.stepLabel}>STEP 2 OF 2</Text>
-        <Text style={styles.title}>How old are you?</Text>
-        <Text style={styles.subtitle}>
-          Your age helps us provide more personalized skincare recommendations.
-        </Text>
+      <SafeAreaView style={styles.container}>
+        <ScreenHeader
+          step={2}
+          totalSteps={2}
+          brand="AnalysisAI"
+          showSkip={false}
+          onBack={onBack}
+        />
 
-        <View style={styles.bodyArea}>
-          <View style={styles.pickerColumn}>
-            <TouchableOpacity
-              style={[styles.arrowButton, styles.arrowUp]}
-              onPress={() => scrollToAge(selectedAge - 1)}
-              disabled={selectedAge === AGES[0]}
-              activeOpacity={0.8}>
-              <Ionicons name="chevron-up" size={22} color={colors.primary} />
-            </TouchableOpacity>
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}>
+          <Text style={styles.stepLabel}>STEP 2 OF 2</Text>
+          <Text style={styles.title}>How old are you?</Text>
+          <Svg style={styles.titleAccent} viewBox="0 0 120 16" preserveAspectRatio="none">
+            <Path d="M3 12C28 1 65 2 113 9" stroke="#A56BE7" strokeWidth={4} strokeLinecap="round" fill="none" />
+          </Svg>
+          <Text style={styles.subtitle}>
+            Your age helps us personalize product insights, recommendations, and safety guidance for your personal care routine.
+          </Text>
 
-            <View
-              style={styles.pickerFrame}
-              onLayout={event => setPickerHeight(event.nativeEvent.layout.height)}>
-              <ScrollView
-                ref={scrollRef}
-                style={styles.picker}
-                contentContainerStyle={[
-                  styles.pickerContent,
-                  {paddingVertical: verticalPadding},
-                ]}
-                showsVerticalScrollIndicator={false}
-                snapToInterval={ITEM_HEIGHT}
-                decelerationRate="fast"
-                scrollEventThrottle={16}
-                onScroll={handleScroll}
-                onMomentumScrollBegin={() => clearTimeout(scrollEndTimer.current)}
-                onMomentumScrollEnd={handleScrollEnd}
-                onScrollEndDrag={handleScrollEndDrag}>
-                {AGES.map(age => {
-                  const isSelected = age === selectedAge;
-                  return (
-                    <TouchableOpacity
-                      key={age}
-                      style={[styles.ageItem, isSelected && styles.ageItemSelected]}
-                      onPress={() => scrollToAge(age)}
-                      activeOpacity={0.8}>
-                      <Text style={[styles.ageText, isSelected && styles.ageTextSelected]}>
-                        {age}
-                      </Text>
-                      {isSelected && <Text style={styles.yearsLabel}>years</Text>}
-                    </TouchableOpacity>
-                  );
-                })}
-              </ScrollView>
+          <View style={[styles.bodyArea, {height: bodyHeight}]}>
+            <View style={styles.pickerColumn}>
+              <TouchableOpacity
+                style={[styles.arrowButton, styles.arrowUp]}
+                onPress={() => scrollToAge(selectedAge - 1)}
+                disabled={selectedAge === AGES[0]}
+                activeOpacity={0.8}>
+                <Ionicons name="chevron-up" size={22} color={colors.primary} />
+              </TouchableOpacity>
+
+              <View
+                style={styles.pickerFrame}
+                onLayout={event => setPickerHeight(event.nativeEvent.layout.height)}>
+                <ScrollView
+                  ref={scrollRef}
+                  style={styles.picker}
+                  contentContainerStyle={[
+                    styles.pickerContent,
+                    {paddingVertical: verticalPadding},
+                  ]}
+                  showsVerticalScrollIndicator={false}
+                  snapToInterval={ITEM_HEIGHT}
+                  decelerationRate="fast"
+                  scrollEventThrottle={16}
+                  onScroll={handleScroll}
+                  onMomentumScrollBegin={() => clearTimeout(scrollEndTimer.current)}
+                  onMomentumScrollEnd={handleScrollEnd}
+                  onScrollEndDrag={handleScrollEndDrag}>
+                  {AGES.map(age => {
+                    const isSelected = age === selectedAge;
+                    return (
+                      <TouchableOpacity
+                        key={age}
+                        style={[styles.ageItem, isSelected && styles.ageItemSelected]}
+                        onPress={() => scrollToAge(age)}
+                        activeOpacity={0.8}>
+                        <Text style={[styles.ageText, isSelected && styles.ageTextSelected]}>
+                          {age}
+                        </Text>
+                        {isSelected && <Text style={styles.yearsLabel}>years</Text>}
+                      </TouchableOpacity>
+                    );
+                  })}
+                </ScrollView>
+              </View>
+
+              <TouchableOpacity
+                style={[styles.arrowButton, styles.arrowDown]}
+                onPress={() => scrollToAge(selectedAge + 1)}
+                disabled={selectedAge === AGES[AGES.length - 1]}
+                activeOpacity={0.8}>
+                <Ionicons name="chevron-down" size={22} color={colors.primary} />
+              </TouchableOpacity>
             </View>
 
-            <TouchableOpacity
-              style={[styles.arrowButton, styles.arrowDown]}
-              onPress={() => scrollToAge(selectedAge + 1)}
-              disabled={selectedAge === AGES[AGES.length - 1]}
-              activeOpacity={0.8}>
-              <Ionicons name="chevron-down" size={22} color={colors.primary} />
-            </TouchableOpacity>
+            <View style={styles.imageFrame} pointerEvents="none">
+              <View style={styles.imageGlow} />
+              <Text style={[styles.sparkle, styles.sparkleOne]}>✦</Text>
+              <Text style={[styles.sparkle, styles.sparkleTwo]}>✦</Text>
+              <Text style={[styles.sparkle, styles.sparkleThree]}>✦</Text>
+              <Image
+                source={require('../../assets/images/age_product.png')}
+                style={styles.productImage}
+                resizeMode="contain"
+              />
+            </View>
           </View>
+          <View style={styles.featureHighlights}>
+            {FEATURES.map((feature, index) => (
+              <View key={feature.label} style={[styles.featureItem, index > 0 && styles.featureItemBorder]}>
+                <View style={styles.featureIconBox}>
+                  <MaterialCommunityIcons name={feature.icon} size={25} color="#7024D5" />
+                </View>
+                <Text style={styles.featureLabel}>{feature.label}</Text>
+              </View>
+            ))}
+          </View>
+        </ScrollView>
 
-          <View style={styles.imageFrame}>
-            <Image
-              source={require('../../assets/images/skincare.png')}
-              style={styles.productImage}
-              resizeMode="contain"
-              pointerEvents="none"
-            />
-          </View>
+        <View style={styles.footer}>
+          <TouchableOpacity onPress={() => onNext?.(selectedAge)} activeOpacity={0.85}>
+            <LinearGradient
+              colors={['#7945D5', '#6331C3', '#4D20A8']}
+              start={{x: 0, y: 0.5}}
+              end={{x: 1, y: 0.5}}
+              style={styles.nextButton}>
+              <Text style={styles.nextLabel}>Next</Text>
+              <Ionicons name="arrow-forward" size={25} color={colors.white} />
+            </LinearGradient>
+          </TouchableOpacity>
+          <Text style={styles.tagline}>Better care, at every age.</Text>
         </View>
-      </ScrollView>
-
-      <View style={styles.footer}>
-        <PrimaryButton label="Next" onPress={() => onNext?.(selectedAge)} />
-        <Text style={styles.tagline}>A healthier, happier you</Text>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }

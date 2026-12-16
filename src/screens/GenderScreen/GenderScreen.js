@@ -3,6 +3,7 @@ import {Image, ScrollView, Text, View} from 'react-native';
 import {LinearGradient} from 'expo-linear-gradient';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {MaterialCommunityIcons} from '@expo/vector-icons';
+import Svg, {LinearGradient as SvgLinearGradient, Path} from 'react-native-svg';
 
 import ScreenHeader from '../../components/ScreenHeader';
 import GenderCard from '../../components/GenderCard';
@@ -19,10 +20,10 @@ const GENDER_OPTIONS = [
 ];
 
 const CARE_FEATURES = [
-  {icon: 'bottle-tonic-outline', label: 'Skin Care'},
-  {icon: 'bottle-tonic-plus-outline', label: 'Hair Care'},
-  {icon: 'tube', label: 'Body Care'},
-  {icon: 'razor-single-edge', label: '& More'},
+  {icon: 'scan-helper', label: 'Scan'},
+  {icon: 'flask-outline', label: 'Analyze'},
+  {icon: 'clipboard-check-outline', label: 'Report'},
+  {icon: 'shield-check-outline', label: 'Safety'},
 ];
 
 export default function GenderScreen({onNext, onBack}) {
@@ -38,7 +39,7 @@ export default function GenderScreen({onNext, onBack}) {
           <ScreenHeader
             step={1}
             totalSteps={TOTAL_STEPS}
-            brand="SkinAI"
+            brand="AnalysisAI"
             showSkip={false}
             onBack={onBack}
           />
@@ -62,13 +63,28 @@ export default function GenderScreen({onNext, onBack}) {
           </View>
 
           <View style={styles.promoCard}>
+            <Svg
+              style={styles.promoCurve}
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              pointerEvents="none">
+              <SvgLinearGradient id="promoLavenderGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#F8F2FF" />
+                <stop offset="0.55" stopColor="#E9D5FA" />
+                <stop offset="1" stopColor="#D7B4F2" />
+              </SvgLinearGradient>
+              <Path
+                d="M100 0H57C76 14 86 30 83 48c-3 20-18 38-38 52h55Z"
+                fill="url(#promoLavenderGradient)"
+              />
+            </Svg>
             <View style={styles.promoCopy}>
               <Text style={styles.promoTitle}>Personal Care{ '\n' }Insights for{ '\n' }Everyone</Text>
               <View style={styles.promoDivider} />
               <View style={styles.careFeatures}>
-                {CARE_FEATURES.map((feature, index) => (
-                  <View key={feature.label} style={[styles.careFeature, index > 0 && styles.careFeatureBorder]}>
-                    <MaterialCommunityIcons name={feature.icon} size={22} color="#6B54BC" />
+                {CARE_FEATURES.map(feature => (
+                  <View key={feature.label} style={styles.careFeature}>
+                    <MaterialCommunityIcons name={feature.icon} size={13} color={colors.primary} />
                     <Text style={styles.careLabel}>{feature.label}</Text>
                   </View>
                 ))}

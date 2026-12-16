@@ -11,7 +11,7 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://10.168.105.56:8000/api/v1"
+        "EXPO_PUBLIC_API_URL": "http://10.19.25.56:8000/api/v1"
       },
       "android": {
         "buildType": "apk"

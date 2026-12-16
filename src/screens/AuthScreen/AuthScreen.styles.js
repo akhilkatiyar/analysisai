@@ -1,172 +1,51 @@
 import {StyleSheet} from 'react-native';
-import {colors} from '../../components/theme/colors';
 
 const styles = StyleSheet.create({
   flex: {flex: 1},
-
-  contentContainer: {
-    flexGrow: 1,
-    paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 20,
+  decorations: {...StyleSheet.absoluteFillObject},
+  topDecoration: {left: 0, position: 'absolute', top: 0},
+  bottomDecoration: {bottom: 0, position: 'absolute', right: 0},
+  contentContainer: {alignItems: 'center', flexGrow: 1, justifyContent: 'center', paddingBottom: 22, paddingHorizontal: 18, paddingTop: 22},
+  compactContent: {paddingHorizontal: 10},
+  backButton: {left: 18, position: 'absolute', top: 8, zIndex: 2, height: 42, justifyContent: 'center', width: 42},
+  card: {
+    alignItems: 'center', backgroundColor: '#FDFBFF', borderColor: '#EEE8F7', borderRadius: 28, borderWidth: 1,
+    elevation: 3, maxWidth: 440, paddingHorizontal: 24, paddingVertical: 22,
+    shadowColor: '#7D52B8', shadowOffset: {height: 5, width: 0}, shadowOpacity: 0.09, shadowRadius: 14, width: '100%',
   },
-
-  topBar: {
-    minHeight: 40,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-
-  iconButton: {
-    width: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  heading: {
-    marginTop: 22,
-    fontSize: 42,
-    lineHeight: 48,
-    fontWeight: '800',
-    color: colors.textDark,
-    letterSpacing: -0.8,
-  },
-
-  subtitle: {
-    marginTop: 10,
-    fontSize: 17,
-    lineHeight: 24,
-    color: colors.textMuted,
-  },
-
-  socialButtonsWrap: {
-    marginTop: 28,
-    gap: 12,
-  },
-
-  socialButton: {
-    minHeight: 56,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E4E1EE',
-    backgroundColor: colors.white,
-    paddingHorizontal: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-
-  socialButtonText: {
-    flex: 1,
-    textAlign: 'center',
-    fontSize: 16,
-    fontWeight: '600',
-    color: colors.textDark,
-  },
-
-  socialSpacer: {
-    width: 20,
-  },
-
-  orRow: {
-    marginTop: 22,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-
-  orLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: '#DCD8E9',
-  },
-
-  orText: {
-    fontSize: 13,
-    letterSpacing: 2,
-    color: '#8A86A3',
-    fontWeight: '600',
-  },
-
-  inputShell: {
-    marginTop: 22,
-    minHeight: 58,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E4E1EE',
-    backgroundColor: colors.white,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 14,
-  },
-
-  countryCode: {
-    fontSize: 16,
-    color: colors.textDark,
-    fontWeight: '600',
-  },
-
-  inputDivider: {
-    width: 1,
-    height: 24,
-    marginHorizontal: 12,
-    backgroundColor: '#D9D5E8',
-  },
-
-  input: {
-    flex: 1,
-    fontSize: 16,
-    color: colors.textDark,
-  },
-
-  inputShellEmail: {
-    marginTop: 22,
-    minHeight: 58,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#E4E1EE',
-    backgroundColor: colors.white,
-    justifyContent: 'center',
-    paddingHorizontal: 14,
-  },
-
-  inputEmail: {
-    fontSize: 16,
-    color: colors.textDark,
-  },
-
-  primaryButtonWrap: {
-    marginTop: 14,
-  },
-
-  switchWrap: {
-    marginTop: 12,
-    alignItems: 'center',
-  },
-
-  switchText: {
-    fontSize: 15,
-    color: colors.primary,
-    fontWeight: '600',
-  },
-
-  termsWrap: {
-    marginTop: 'auto',
-    paddingTop: 22,
-    alignItems: 'center',
-  },
-
-  termsText: {
-    textAlign: 'center',
-    fontSize: 13,
-    lineHeight: 20,
-    color: '#8B88A5',
-  },
-
-  termsLink: {
-    color: colors.primary,
-    fontWeight: '600',
-  },
+  compactCard: {paddingHorizontal: 17, paddingVertical: 18},
+  wordmarkWrap: {alignItems: 'center', position: 'relative'},
+  wordmark: {fontSize: 29, fontWeight: '800', letterSpacing: -0.8, lineHeight: 35},
+  wordmarkPrimary: {color: '#6B32B5'},
+  wordmarkAccent: {color: '#A06ADB'},
+  wordmarkDecoration: {position: 'absolute', right: -15, top: -13},
+  pill: {backgroundColor: '#EEE4FA', borderRadius: 20, marginTop: 10, paddingHorizontal: 13, paddingVertical: 6},
+  pillText: {color: '#6B32B5', fontSize: 12, fontWeight: '500'},
+  heading: {color: '#19162E', fontSize: 28, fontWeight: '800', letterSpacing: -0.5, lineHeight: 34, marginTop: 21, textAlign: 'center'},
+  compactHeading: {fontSize: 25},
+  subtitle: {color: '#716B85', fontSize: 14, lineHeight: 20, marginTop: 7, maxWidth: 320, textAlign: 'center'},
+  inputShell: {alignItems: 'center', backgroundColor: '#FFFFFF', borderColor: '#DCD6E8', borderRadius: 15, borderWidth: 1, flexDirection: 'row', height: 52, marginTop: 18, paddingHorizontal: 15, width: '100%'},
+  inputShellError: {borderColor: '#E6A9A9'},
+  inputShellFocused: {borderColor: '#8B5ACD'},
+  input: {color: '#19162E', flex: 1, fontSize: 15, marginLeft: 11, minWidth: 0},
+  fieldError: {alignSelf: 'flex-start', color: '#B91C1C', fontSize: 12, marginTop: 5, paddingHorizontal: 3},
+  submitButton: {borderRadius: 30, marginTop: 17, overflow: 'hidden', width: '100%'},
+  submitButtonDisabled: {opacity: 0.82},
+  submitGradient: {alignItems: 'center', height: 54, justifyContent: 'center'},
+  loadingRow: {alignItems: 'center', flexDirection: 'row', gap: 8},
+  submitText: {color: '#FFFFFF', fontSize: 16, fontWeight: '700'},
+  switchWrap: {marginTop: 14},
+  switchText: {color: '#716B85', fontSize: 13, fontWeight: '400', textAlign: 'center'},
+  switchLink: {color: '#6B32B5', fontWeight: '700'},
+  orRow: {alignItems: 'center', flexDirection: 'row', marginTop: 18, width: '100%'},
+  orLine: {backgroundColor: '#DDD7E8', flex: 1, height: 1},
+  orText: {color: '#898397', fontSize: 12, marginHorizontal: 12},
+  socialButtonsWrap: {gap: 10, marginTop: 15, width: '100%'},
+  socialButton: {alignItems: 'center', backgroundColor: '#FFFFFF', borderColor: '#DCD6E8', borderRadius: 15, borderWidth: 1, height: 50, justifyContent: 'center', width: '100%'},
+  socialGroup: {alignItems: 'center', flexDirection: 'row'},
+  socialButtonText: {color: '#19162E', fontSize: 14, fontWeight: '600', marginLeft: 11},
+  termsText: {color: '#898397', fontSize: 12, fontWeight: '400', lineHeight: 18, marginTop: 20, textAlign: 'center'},
+  termsLink: {color: '#6B32B5', fontWeight: '700'},
 });
 
 export default styles;

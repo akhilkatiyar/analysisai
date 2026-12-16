@@ -8,9 +8,18 @@ const DEFAULT_HOST = Platform.select({
   default: 'http://127.0.0.1:8000',
 });
 
+const API_PREFIX = '/api/v1';
 const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, '');
 
-export const API_BASE_URL = configuredApiUrl || `${DEFAULT_HOST}/api/v1`;
+// Keep the environment variable convenient for local development: both
+// http://127.0.0.1:8000 and http://127.0.0.1:8000/api/v1 are accepted, while
+// requests always target Django's versioned API routes.
+function normalizeApiUrl(value) {
+  const baseUrl = value || DEFAULT_HOST;
+  return baseUrl.endsWith(API_PREFIX) ? baseUrl : `${baseUrl}${API_PREFIX}`;
+}
+
+export const API_BASE_URL = normalizeApiUrl(configuredApiUrl);
 const API_REQUEST_TIMEOUT_MS = 15000;
 
 async function fetchApi(url, options) {

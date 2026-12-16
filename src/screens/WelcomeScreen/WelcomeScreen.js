@@ -23,7 +23,7 @@ export default function WelcomeScreen({onSignUp, onLogin, onGetStarted}) {
             <View style={styles.logoMark}>
               <Ionicons name="sparkles" size={22} color={colors.primary} />
             </View>
-            <Text style={styles.brandName}>SkinAI</Text>
+            <Text style={styles.brandName}>AnalysisAI</Text>
             <Text style={styles.brandTagline}>YOUR SKIN, UNDERSTOOD</Text>
           </View>
 

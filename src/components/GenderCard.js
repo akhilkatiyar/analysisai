@@ -1,17 +1,9 @@
 import React from 'react';
 import {Image, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {Ionicons} from '@expo/vector-icons';
-import Svg, {Circle, Path} from 'react-native-svg';
 import {colors} from '../../src/components/theme/colors';
 
-const PrivacyShieldIcon = () => (
-  <Svg width={64} height={64} viewBox="0 0 100 100" fill="none">
-    <Path d="M50 7C38 20 25 23 15 26v22c0 21 14 35 35 45 21-10 35-24 35-45V26C75 23 62 20 50 7Z" stroke={colors.primary} strokeWidth={7} strokeLinejoin="round" />
-    <Circle cx="50" cy="43" r="9" fill={colors.primary} />
-    <Path d="M33 66c2-11 9-16 17-16s15 5 17 16M50 51v17M43 62h14" stroke={colors.primary} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
-    <Path d="m37 31-7-7m7 0h-7v7m26 0 7-7m-7 0h7v7" stroke={colors.primary} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
-  </Svg>
-);
+const otherGenderImage = require('../assets/images/svg.jpg');
 
 const GenderCard = ({option, selected, onPress}) => (
   <TouchableOpacity
@@ -30,9 +22,11 @@ const GenderCard = ({option, selected, onPress}) => (
           resizeMode="contain"
         />
       ) : (
-        <View style={styles.iconCircle}>
-          <PrivacyShieldIcon />
-        </View>
+        <Image
+          source={otherGenderImage}
+          style={styles.otherGenderImage}
+          resizeMode="contain"
+        />
       )}
     </View>
 
@@ -82,15 +76,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   avatarImage: {width: '100%', height: '100%'},
-  iconCircle: {
-    marginTop: 20,
-    width: 84,
-    height: 84,
-    borderRadius: 42,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  otherGenderImage: {width: 120, height: 120},
   label: {
     fontSize: 16,
     fontWeight: '700',
